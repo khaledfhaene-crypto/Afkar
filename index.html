@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل الأدوات | شروحات الذكاء الاصطناعي وتنظيم العمل</title>
+  <meta name="description" content="مدونة عربية متخصصة في شروحات أدوات الذكاء الاصطناعي، تنظيم العمل اليومي، المقارنات العملية، والقوالب الجاهزة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .article-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body p {
+      margin-bottom: 1rem;
+      line-height: 1.9;
+    }
+    .article-body ul, .article-body ol {
+      margin-bottom: 1rem;
+      padding-right: 1.5rem;
+    }
+    .article-body ul {
+      list-style-type: disc;
+    }
+    .article-body ol {
+      list-style-type: decimal;
+    }
+    .article-body li {
+      margin-bottom: 0.5rem;
+      line-height: 1.8;
+    }
+    .prompt-box {
+      position: relative;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+    }
+    .dark .prompt-box {
+      border-color: #334155;
+      background-color: #1e293b;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+    .article-body th, .article-body td {
+      border: 1px solid #cbd5e1;
+      padding: 0.75rem;
+      text-align: right;
+    }
+    .dark .article-body th, .dark .article-body td {
+      border-color: #334155;
+    }
+    .article-body th {
+      background-color: #e0e7ff;
+      color: #1e1b4b;
+      font-weight: 700;
+    }
+    .dark .article-body th {
+      background-color: #312e81;
+      color: #e0e7ff;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" onclick="goHome(event)" class="flex items-center gap-2.5 font-extrabold text-xl text-brand-600 dark:text-indigo-400">
+        <span class="w-9 h-9 rounded-xl bg-brand-500 text-white flex items-center justify-center shadow-sm">د</span>
+        <span>دليل الأدوات</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <button onclick="filterByCategory('الكل')" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition">الرئيسية</button>
+        <button onclick="filterByCategory('ذكاء اصطناعي')" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition">ذكاء اصطناعي</button>
+        <button onclick="filterByCategory('شروحات')" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition">شروحات</button>
+        <button onclick="filterByCategory('مقارنات')" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition">مقارنات</button>
+        <button onclick="filterByCategory('قوالب جاهزة')" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition">قوالب جاهزة</button>
+        <button onclick="openStaticPage('about')" class="hover:text-brand-600 dark:hover:text-indigo-400 transition">من نحن</button>
+        <button onclick="openStaticPage('contact')" class="hover:text-brand-600 dark:hover:text-indigo-400 transition">اتصل بنا</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" onclick="toggleTheme()" aria-label="تبديل المظهر" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm">
+          🌙
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="القائمة" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-semibold">
+      <button onclick="filterByCategory('الكل'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">الرئيسية</button>
+      <button onclick="filterByCategory('ذكاء اصطناعي'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">ذكاء اصطناعي</button>
+      <button onclick="filterByCategory('شروحات'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">شروحات</button>
+      <button onclick="filterByCategory('مقارنات'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">مقارنات</button>
+      <button onclick="filterByCategory('قوالب جاهزة'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">قوالب جاهزة</button>
+      <button onclick="openStaticPage('about'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">من نحن</button>
+      <button onclick="openStaticPage('contact'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">اتصل بنا</button>
+      <button onclick="openStaticPage('privacy'); toggleMobileMenu()" class="block w-full text-right py-1.5 hover:text-brand-600">سياسة الخصوصية</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Home / List View -->
+    <div id="homeView">
+      <!-- Hero -->
+      <section class="rounded-2xl bg-gradient-to-l from-indigo-600 to-violet-600 text-white p-6 sm:p-10 mb-8 shadow-lg">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-3">شروحات عربية عملية</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-3">تعلّم كيف تنجز عملك أسرع بأدوات الذكاء الاصطناعي المجانية</h1>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6">
+            مقالات عملية، مقارنات واضحة، وقوالب جاهزة للنسخ تساعدك على حل مشاكل اليومية وتوفير وقتك دون تعقيد تقني.
+          </p>
+          <div class="relative max-w-lg">
+            <input
+              id="searchInput"
+              type="text"
+              oninput="handleSearch()"
+              placeholder="ابحث في العناوين أو محتوى المقالات (مثال: PDF، ترجمة، إيميل)..."
+              class="w-full py-3 pr-4 pl-10 rounded-xl text-slate-900 placeholder-slate-500 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-300 shadow"
+            />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ad Placeholder (Top) -->
+      <div class="mb-8 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900/50 p-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        مساحة إعلانية (يمكنك وضع كود Google AdSense هنا لاحقاً)
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 mb-6" id="categoryButtons">
+        <button data-cat="الكل" onclick="filterByCategory('الكل')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-brand-600 text-white shadow-sm transition">الكل</button>
+        <button data-cat="ذكاء اصطناعي" onclick="filterByCategory('ذكاء اصطناعي')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">ذكاء اصطناعي</button>
+        <button data-cat="شروحات" onclick="filterByCategory('شروحات')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">شروحات</button>
+        <button data-cat="مقارنات" onclick="filterByCategory('مقارنات')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">مقارنات</button>
+        <button data-cat="قوالب جاهزة" onclick="filterByCategory('قوالب جاهزة')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">قوالب جاهزة</button>
+      </div>
+
+      <!-- Articles Grid -->
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 text-slate-500 dark:text-slate-400">
+        <p class="text-lg font-bold mb-1">لا توجد مقالات مطابقة لبحثك</p>
+        <p class="text-sm">جرّب كلمة بحث أخرى أو اختر تصنيف «الكل».</p>
+      </div>
+    </div>
+
+    <!-- Article Reader View -->
+    <div id="articleView" class="hidden max-w-4xl mx-auto">
+      <button onclick="goHome()" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-indigo-400 hover:underline mb-6">
+        <span>→</span>
+        <span>العودة إلى جميع المقالات</span>
+      </button>
+
+      <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold mb-4">
+          <span id="viewCategory" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300"></span>
+          <span id="viewDate" class="text-slate-500 dark:text-slate-400"></span>
+          <span id="viewReadTime" class="text-slate-500 dark:text-slate-400"></span>
+        </div>
+
+        <h1 id="viewTitle" class="text-2xl sm:text-3xl font-extrabold leading-snug mb-6 text-slate-900 dark:text-white"></h1>
+
+        <!-- Ad Placeholder Inside Article -->
+        <div class="mb-6 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-3 text-center text-xs text-slate-400">
+          مساحة إعلانية داخل المقال
+        </div>
+
+        <div id="viewContent" class="article-body text-slate-700 dark:text-slate-300 text-base"></div>
+
+        <!-- Affiliate / CTA Box -->
+        <div class="mt-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-bold text-indigo-900 dark:text-indigo-200 mb-1">هل أعجبك الشرح؟</h4>
+            <p class="text-sm text-indigo-800/80 dark:text-indigo-300/80">يمكنك استبدال هذا الزر لاحقاً برابط التسويق بالعمولة (Affiliate) لأفضل أداة تناسب المقال.</p>
+          </div>
+          <a href="#" onclick="event.preventDefault(); showToast('هذا رابط تجريبي — استبدله برابطك الخاص في الكود.')" class="shrink-0 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold text-center transition">
+            جرّب الأداة الآن
+          </a>
+        </div>
+
+        <!-- Share / Copy Link -->
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm text-slate-500 dark:text-slate-400">شارك المقال مع من يحتاج إليه:</span>
+          <button onclick="copyArticleTitle()" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition">
+            نسخ عنوان المقال
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Static Pages View -->
+    <div id="staticView" class="hidden max-w-3xl mx-auto">
+      <button onclick="goHome()" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-indigo-400 hover:underline mb-6">
+        <span>→</span>
+        <span>العودة إلى الرئيسية</span>
+      </button>
+      <div id="staticContent" class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-10 article-body"></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>© <span id="year"></span> دليل الأدوات. جميع الحقوق محفوظة.</p>
+      <div class="flex flex-wrap items-center gap-5 font-semibold">
+        <button onclick="openStaticPage('about')" class="hover:text-brand-600 dark:hover:text-indigo-400">من نحن</button>
+        <button onclick="openStaticPage('contact')" class="hover:text-brand-600 dark:hover:text-indigo-400">اتصل بنا</button>
+        <button onclick="openStaticPage('privacy')" class="hover:text-brand-600 dark:hover:text-indigo-400">سياسة الخصوصية</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    تم النسخ بنجاح!
+  </div>
+
+  <script>
+    const articles = [
+      {
+        id: 1,
+        title: "5 أوامر ذكاء اصطناعي جاهزة لتلخيص ملفات PDF الطويلة في ثوانٍ",
+        category: "ذكاء اصطناعي",
+        date: "2026-12-20",
+        readTime: "5 دقائق قراءة",
+        excerpt: "وفّر ساعات من القراءة باستخدام أوامر (Prompts) جاهزة للنسخ تستخرج لك الأفكار الرئيسية، الأرقام، والخطوات العملية من أي ملف.",
+        content: `
+          <p>إذا كنت تضطر أسبوعياً لقراءة تقارير عمل، عقود، أو كتب إلكترونية طويلة بصيغة PDF، فإن استخدام الذكاء الاصطناعي بشكل صحيح يختصر عليك 80% من الوقت. السر ليس في الأداة نفسها فقط، بل في <strong>طريقة صياغة الأمر (Prompt)</strong> الذي تكتبه لها.</p>
+          <h3>أولاً: قبل أن تبدأ</h3>
+          <ol>
+            <li>ارفع ملف الـ PDF إلى أي أداة ذكاء اصطناعي تدعم قراءة الملفات.</li>
+            <li>حدّد له هدفك بدقة (هل تريد خلاصة تنفيذية؟ أم قائمة مهام؟ أم شرحاً مبسطاً؟).</li>
+            <li>اطلب منه أن يلتزم بما ورد في الملف فقط دون اختراع معلومات خارجية.</li>
+          </ol>
+          <h3>ثانياً: 5 أوامر جاهزة للنسخ والاستخدام المباشر</h3>
+          <p><strong>1. أمر الخلاصة التنفيذية السريعة:</strong></p>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">لخّص هذا الملف في 7 نقاط واضحة ومختصرة. ركّز فقط على القرارات، الأرقام، والنتائج المهمة، وتجاهل المقدمات الإنشائية.</p>
+          </div>
+          <p><strong>2. أمر استخراج الخطوات العملية:</strong></p>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">استخرج من هذا الملف قائمة بجميع الخطوات أو المهام المطلوبة للتنفيذ، ورتّبها في جدول يوضح: (المهمة - الأهمية - أي ملاحظة أو موعد مذكور).</p>
+          </div>
+          <p><strong>3. أمر تبسيط اللغة المعقدة:</strong></p>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">اشرح لي هذا الملف بلغة عربية بسيطة وكأنك تشرحه لشخص غير متخصص. استخدم أمثلة قصيرة وتجنّب المصطلحات القانونية أو التقنية المعقدة.</p>
+          </div>
+          <p><strong>4. أمر كشف الثغرات أو المخاطر:</strong></p>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">اقرأ هذا الملف بعين ناقدة، وأخبرني ما هي أهم الشروط، الالتزامات، أو النقاط التي يجب أن أنتبه لها قبل الموافقة أو التوقيع.</p>
+          </div>
+          <p><strong>5. أمر التحويل إلى أسئلة وأجوبة للمراجعة:</strong></p>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">حوّل أهم المعلومات في هذا الملف إلى 10 أسئلة وأجوبة قصيرة تساعدني على مراجعته وفهمه بسرعة.</p>
+          </div>
+          <h3>الخلاصة</h3>
+          <p>لا تكتفِ بأمر عام مثل «لخّص الملف». كلما كنت محدداً في شكل الإخراج المطلوب (نقاط، جدول، أسئلة)، حصلت على نتيجة أنظف وأكثر فائدة.</p>
+        `
+      },
+      {
+        id: 2,
+        title: "كيف تحرّر مساحة تخزين هاتفك بدون حذف صورك أو تطبيقاتك المهمة؟",
+        category: "شروحات",
+        date: "2026-12-18",
+        readTime: "4 دقائق قراءة",
+        excerpt: "خطوات عملية وآمنة لاسترجاع عدة جيجابايتات من مساحة الهاتف (آيفون وأندرويد) عبر تنظيف الملفات المؤقتة والمكررة.",
+        content: `
+          <p>امتلاء مساحة الهاتف لا يعني دائماً أنك التقطت صوراً كثيرة جداً. في أغلب الحالات يكون السبب الحقيقي هو <strong>الذاكرة المؤقتة (Cache)</strong>، ومقاطع الفيديو المكررة في تطبيقات المحادثات، والملفات التي نسيتها في مجلد التنزيلات.</p>
+          <h3>1. نظّف تطبيقات المحادثات أولاً</h3>
+          <ul>
+            <li>ادخل إلى إعدادات التطبيق (مثل واتساب أو تيليجرام) ← التخزين والبيانات ← إدارة التخزين.</li>
+            <li>ابدأ بحذف مقاطع الفيديو الكبيرة التي أُعيد إرسالها أكثر من مرة.</li>
+            <li>عطّل خيار «الحفظ التلقائي للصور والفيديو» في المجموعات الكبيرة حتى لا تمتلئ مساحتك مجدداً.</li>
+          </ul>
+          <h3>2. احذف الملفات المؤقتة (Cache)</h3>
+          <p>تطبيقات الفيديو والسوشيال ميديا تخزّن ملفات مؤقتة قد تصل إلى عدة جيجابايتات. مسحها لا يحذف حسابك ولا صورك:</p>
+          <ul>
+            <li>في أندرويد: الإعدادات ← التطبيقات ← اختر التطبيق ← التخزين ← مسح الذاكرة المؤقتة.</li>
+            <li>في آيفون: الإعدادات ← عام ← مساحة تخزين iPhone ← اختر التطبيقات الثقيلة واضغط «إلغاء تثبيت التطبيق» (مع بقاء بياناتك) أو نظّف المتصفح.</li>
+          </ul>
+          <h3>3. راجع مجلد التنزيلات ولقطات الشاشة</h3>
+          <p>معظمنا يحتفظ بمئات لقطات الشاشة (Screenshots) القديمة لإيصالات أو أرقام لم نعد نحتاجها. افتح ألبوم «لقطات الشاشة» واحذف ما لا يلزمك بضغطة واحدة، ولا تنسَ إفراغ مجلد «المحذوفات مؤخراً» بعدها مباشرة.</p>
+          <h3>4. اضغط الفيديوهات الكبيرة بدلاً من حذفها</h3>
+          <p>إذا كان لديك فيديو عزيز عليك لكن حجمه 1 جيجابايت، يمكنك استخدام أدوات ضغط الفيديو الموثوقة لتقليص حجمه إلى النصف تقريباً مع الحفاظ على جودة مشاهدة ممتازة على شاشة الهاتف.</p>
+        `
+      },
+      {
+        id: 3,
+        title: "مقارنة عملية: أفضل أدوات الذكاء الاصطناعي المجانية للترجمة وتصحيح النصوص",
+        category: "مقارنات",
+        date: "2026-12-15",
+        readTime: "6 دقائق قراءة",
+        excerpt: "أي أداة تعطيك ترجمة طبيعية بدون ركاكة، وأيها أفضل لتصحيح الرسائل الرسمية والعملية؟ مقارنة واضحة تساعدك تختار فوراً.",
+        content: `
+          <p>الترجمة الحرفية أصبحت من الماضي، لكن ليست كل الأدوات المجانية تعطي نفس النتيجة عندما تكتب رسالة رسمية أو تترجم نصاً عملياً. إليك مقارنة سريعة بين أشهر الأنواع المتاحة اليوم لمساعدتك في اختيار الأنسب لاستخدامك.</p>
+          <div class="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>نوع الأداة</th>
+                  <th>الأفضل في</th>
+                  <th>نقطة القوة</th>
+                  <th>أهم قيد في الخطة المجانية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>DeepL (النسخة المجانية)</strong></td>
+                  <td>الترجمة الأوروبية (مثل الألمانية والإنجليزية)</td>
+                  <td>صياغة طبيعية جداً وقريبة من لغة المتحدث الأصلي</td>
+                  <td>حد أقصى لعدد الأحرف والملفات الشهرية</td>
+                </tr>
+                <tr>
+                  <td><strong>مساعدات الذكاء الاصطناعي (مثل Gemini / ChatGPT)</strong></td>
+                  <td>إعادة الصياغة حسب الأسلوب (رسمي / ودي)</td>
+                  <td>تفهم السياق وتسمح لك بطلب شرح كل جملة أو تصحيح الأخطاء</td>
+                  <td>تحتاج أمراً واضحاً لتفادي الإطالة</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Translate</strong></td>
+                  <td>الترجمة الفورية بالكاميرا والصوت والسفر</td>
+                  <td>سرعة فائقة ودعم عشرات اللغات بدون حدود معقدة</td>
+                  <td>أحياناً تكون الصياغة الرسمية حرفية بعض الشيء</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>كيف تختار الأداة الصحيحة خلال ثوانٍ؟</h3>
+          <ul>
+            <li>إذا كنت أمام لافتة أو فاتورة وتريد فهماً فورياً: استخدم <strong>Google Translate</strong> بالكاميرا.</li>
+            <li>إذا كنت تترجم إيميلاً للعمل أو رسالة مهمة: اجمع بين <strong>DeepL</strong> ثم اطلب من مساعد ذكاء اصطناعي مراجعة النبرة.</li>
+            <li>إذا كنت تتعلم اللغة وتريد فهم سبب التصحيح: اطلب من المساعد الذكي أن يصحّح جملتك ويشرح لك الخطأ باختصار.</li>
+          </ul>
+          <p><strong>نصيحة سريعة:</strong> تجنّب نسخ معلومات حساسة جداً مثل أرقام الحسابات البنكية أو كلمات المرور إلى أي أداة ترجمة مجانية على الإنترنت.</p>
+        `
+      },
+      {
+        id: 4,
+        title: "قوالب إيميلات رسمية جاهزة للنسخ (عمل، اعتذار، طلب إجازة، متابعة)",
+        category: "قوالب جاهزة",
+        date: "2026-12-12",
+        readTime: "4 دقائق قراءة",
+        excerpt: "وفّر وقتك وتجنّب التردد عند كتابة الرسائل الرسمية. 3 قوالب احترافية واضحة يمكنك نسخها وتعديل الأسماء فقط.",
+        content: `
+          <p>كتابة إيميل رسمي قصير وواضح تمنحك حضوراً مهنياً وتسرّع استجابة الطرف الآخر. إليك ثلاثة قوالب عملية جاهزة للنسخ والاستخدام الفوري.</p>
+          <h3>1. قالب طلب إجازة أو يوم راحة</h3>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">الموضوع: طلب إجازة ليوم [التاريخ]<br><br>تحية طيبة [الاسم]،<br>أتمنى أن تكون بخير. أودّ التقدّم بطلب إجازة ليوم [التاريخ]، على أن أعود للعمل كالمعتاد في يوم [تاريخ العودة].<br>سأحرص على إنهاء المهام العاجلة قبل مغادرتي. أرجو تأكيد الموافقة عند توفّر الوقت.<br><br>مع خالص التقدير،<br>[اسمك]</p>
+          </div>
+          <h3>2. قالب متابعة طلب أو رسالة سابقة لم يُردّ عليها</h3>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">الموضوع: متابعة بخصوص [الموضوع]<br><br>تحية طيبة [الاسم]،<br>أرسل هذه الرسالة لمتابعة بريدي السابق بتاريخ [التاريخ] بخصوص [الموضوع].<br>إذا كنتم بحاجة إلى أي معلومات إضافية من طرفي، يسعدني تزويدكم بها فوراً.<br><br>شكراً لتعاونكم،<br>[اسمك]</p>
+          </div>
+          <h3>3. قالب اعتذار مهني عن تأخير أو خطأ بسيط</h3>
+          <div class="prompt-box">
+            <button onclick="copyText(this)" class="copy-btn px-3 py-1 rounded-md bg-brand-600 text-white text-xs font-bold hover:bg-brand-700">نسخ</button>
+            <p class="!mb-0 pt-5 text-sm">الموضوع: تحديث واعتذار بخصوص [الموضوع]<br><br>تحية طيبة [الاسم]،<br>أعتذر عن التأخير في [اذكر المهمة باختصار]. أعمل حالياً على إنهائها، وسيصلكم التحديث النهائي بحلول [الوقت/اليوم].<br>أشكركم على تفهّمكم وصبركم.<br><br>مع أطيب التحيات،<br>[اسمك]</p>
+          </div>
+          <h3>قاعدة ذهبية قبل الإرسال</h3>
+          <p>اقرأ عنوان الرسالة أولاً: يجب أن يلخّص محتوى الإيميل في 4 إلى 6 كلمات فقط، ثم تأكد من ذكر التاريخ أو الاسم الصحيح قبل الضغط على إرسال.</p>
+        `
+      },
+      {
+        id: 5,
+        title: "كيف تحمي حساباتك المهمة بخطوات بسيطة وتمنع الاختراق؟",
+        category: "شروحات",
+        date: "2026-12-08",
+        readTime: "5 دقائق قراءة",
+        excerpt: "أربع خطوات عملية بدون تعقيد تقني تحمي بريدك الإلكتروني وحساباتك البنكية والاجتماعية من معظم محاولات الاختراق اليومية.",
+        content: `
+          <p>أغلب حالات اختراق الحسابات اليوم لا تحدث بسبب «هاكر محترف»، بل بسبب كلمات مرور مكررة أو روابط خادعة تصل عبر الرسائل. بتطبيق 4 خطوات بسيطة، ترفع أمان حساباتك بشكل كبير جداً.</p>
+          <h3>1. فعّل التحقق بخطوتين (2FA)</h3>
+          <p>هذه هي أهم خطوة على الإطلاق. حتى لو عرف شخص كلمة مرورك، لن يستطيع الدخول بدون رمز التأكيد المؤقت. ابدأ بتفعيلها على: البريد الإلكتروني الرئيسي، تطبيقات الدفع، ثم وسائل التواصل الاجتماعي.</p>
+          <h3>2. لا تكرر نفس كلمة المرور</h3>
+          <p>إذا تسرّبت كلمة مرور موقع صغير تستخدمه، سيحاول المخترقون تجربتها فوراً على بريدك الإلكتروني. اجعل كلمة مرور البريد الإلكتروني فريدة وطويلة (12 حرفاً على الأقل مع أرقام ورموز)، أو استخدم مدير كلمات مرور مدمج في هاتفك.</p>
+          <h3>3. انتبه من الروابط المستعجلة</h3>
+          <p>أي رسالة تقول لك «تم إيقاف حسابك، اضغط هنا خلال 24 ساعة» غالباً ما تكون محاولة تصيّد. لا تضغط على الرابط مباشرة؛ افتح التطبيق الرسمي أو اكتب عنوان الموقع بنفسك في المتصفح للتأكد.</p>
+          <h3>4. راجع الأجهزة المتصلة بحسابك</h3>
+          <p>مرة كل شهرين، ادخل إلى إعدادات الأمان في بريدك الإلكتروني واضغط على «الأجهزة التي سجلت الدخول»، وسجّل الخروج من أي جهاز قديم أو غير معروف.</p>
+        `
+      },
+      {
+        id: 6,
+        title: "أفضل 5 طرق لتنظيم مهامك اليومية بدون تطبيقات معقدة",
+        category: "ذكاء اصطناعي",
+        date: "2026-12-03",
+        readTime: "5 دقائق قراءة",
+        excerpt: "لماذا تفشل أغلب قوائم المهام الطويلة؟ وكيف تستخدم قاعدة (3 مهام فقط) لتنجز الأهم يومياً بدون إرهاق أو تشتت.",
+        content: `
+          <p>كتابة 15 مهمة في بداية اليوم تمنحك شعوراً زائفاً بالإنجاز ثم إحباطاً في المساء عندما لا تنهي إلا نصفها. التنظيم الناجح يعتمد على <strong>البساطة وتقليل الخيارات</strong> وليس على كثرة التطبيقات.</p>
+          <h3>1. قاعدة المهام الثلاث (Rule of 3)</h3>
+          <p>في كل صباح (أو قبل النوم)، اختر <strong>3 مهام فقط</strong> لو أنجزتها سيكون يومك ناجحاً. ضع أي مهام أخرى في قائمة جانبية اسمها «لاحقاً» ولا تلمسها قبل إنهاء الثلاث الأولى.</p>
+          <h3>2. استعمل ورقة أو تطبيق الملاحظات المدمج</h3>
+          <p>قبل أن تقضي ساعات في تجربة تطبيقات إدارة مشاريع معقدة، جرّب أسبوعاً كاملاً باستخدام تطبيق الملاحظات العادي في هاتفك. البساطة تجعلك تلتزم بالعادة وقتاً أطول.</p>
+          <h3>3. قسّم المهمة الكبيرة إلى أول خطوة</h3>
+          <p>بدلاً من كتابة «تنظيم الملفات»، اكتب «حذف الملفات القديمة من مجلد التنزيلات (10 دقائق)». العقل يتهرّب من المهام الغامضة، وينفّذ الخطوات المحددة بسهولة.</p>
+          <h3>4. خصّص وقتاً ثابتاً للرسائل والإشعارات</h3>
+          <p>فحص الإشعارات كل 10 دقائق يشتّت تركيزك. حدّد 3 أوقات ثابتة يومياً للرد على الرسائل غير العاجلة، وأغلق الإشعارات غير الضرورية.</p>
+          <h3>5. مراجعة 5 دقائق نهاية اليوم</h3>
+          <p>قبل أن تغلق يومك، اشطب ما أنجزته وانقل فقط ما يستحق إلى الغد. هذه العادة البسيطة تزيل التوتر الذهني وتجعلك تبدأ يومك التالي بوضوح.</p>
+        `
+      }
+    ];
+
+    const staticPages = {
+      about: {
+        title: "من نحن",
+        html: `
+          <h1>من نحن</h1>
+          <p>أهلاً بك في <strong>دليل الأدوات</strong> — مساحة عربية عملية تهدف إلى تبسيط استخدام التكنولوجيا وأدوات الذكاء الاصطناعي في الحياة والعمل اليومي.</p>
+          <p>نركّز على تقديم شروحات واضحة، مقارنات صادقة، وقوالب جاهزة للنسخ بدون تعقيد أو حشو كلامي، لتساعدك على توفير وقتك وإنجاز مهامك بكفاءة أكبر.</p>
+          <h3>ماذا ستجد هنا؟</h3>
+          <ul>
+            <li>أوامر وقوالب ذكاء اصطناعي جاهزة للاستخدام المباشر.</li>
+            <li>شروحات عملية لحل مشاكل الهاتف والكمبيوتر اليومية.</li>
+            <li>مقارنات واضحة تساعدك على اختيار الأداة الأنسب قبل الدفع أو الاشتراك.</li>
+          </ul>
+        `
+      },
+      contact: {
+        title: "اتصل بنا",
+        html: `
+          <h1>اتصل بنا</h1>
+          <p>يسعدنا تواصلك معنا لأي استفسار، اقتراح موضوع جديد، أو ملاحظة حول محتوى الموقع.</p>
+          <ul>
+            <li><strong>البريد الإلكتروني:</strong> contact@example.com (استبدله ببريدك الفعلي)</li>
+            <li><strong>أوقات الرد:</strong> خلال 24 إلى 48 ساعة في أيام العمل.</li>
+          </ul>
+          <p>يمكنك أيضاً إضافة نموذج تواصل مجاني لاحقاً عبر Google Forms أو Formspree وربطه بهذه الصفحة.</p>
+        `
+      },
+      privacy: {
+        title: "سياسة الخصوصية",
+        html: `
+          <h1>سياسة الخصوصية</h1>
+          <p>نحن نحترم خصوصية زوارنا في <strong>دليل الأدوات</strong> ونلتزم بشفافية كاملة حول كيفية التعامل مع البيانات:</p>
+          <ul>
+            <li><strong>البيانات الشخصية:</strong> لا نطلب منك تسجيل حساب أو إدخال بيانات شخصية لتصفح المقالات.</li>
+            <li><strong>ملفات تعريف الارتباط (Cookies):</strong> قد يستخدم الموقع مستقبلاً خدمات إحصاءات أو إعلانات (مثل Google AdSense) تستخدم ملفات تعريف الارتباط لتحسين التجربة وعرض إعلانات مناسبة لاهتماماتك.</li>
+            <li><strong>روابط الطرف الثالث:</strong> قد تحتوي بعض المقالات على روابط خارجية أو روابط تسويق بالعمولة لأدوات ومواقع أخرى. ننصح بمراجعة سياسة الخصوصية الخاصة بتلك المواقع.</li>
+          </ul>
+          <p>آخر تحديث: ديسمبر 2026.</p>
+        `
+      }
+    };
+
+    let currentCategory = 'الكل';
+
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const empty = document.getElementById('emptyState');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = articles.filter(item => {
+        const matchCat = currentCategory === 'الكل' || item.category === currentCategory;
+        const plainContent = item.content.replace(/<[^>]*>/g, ' ').toLowerCase();
+        const matchQuery = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.excerpt.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          plainContent.includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(article => `
+        <article onclick="openArticle(${article.id})" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:border-brand-500/50 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">${article.category}</span>
+              <span class="text-slate-400">${article.readTime}</span>
+            </div>
+            <h2 class="text-lg font-extrabold leading-snug mb-2.5 group-hover:text-brand-600 dark:group-hover:text-indigo-400 transition">
+              ${article.title}
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+              ${article.excerpt}
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-xs pt-4 border-t border-slate-100 dark:border-slate-800">
+            <span class="text-slate-400">${article.date}</span>
+            <span class="font-bold text-brand-600 dark:text-indigo-400 group-hover:-translate-x-1 transition">اقرأ المقال ←</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterByCategory(cat) {
+      currentCategory = cat;
+      showView('home');
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-brand-600 text-white shadow-sm transition';
+        } else {
+          btn.className = 'cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition';
+        }
+      });
+      renderArticles();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSearch() {
+      renderArticles();
+    }
+
+    function openArticle(id) {
+      const article = articles.find(a => a.id === id);
+      if (!article) return;
+      document.getElementById('viewCategory').textContent = article.category;
+      document.getElementById('viewDate').textContent = article.date;
+      document.getElementById('viewReadTime').textContent = article.readTime;
+      document.getElementById('viewTitle').textContent = article.title;
+      document.getElementById('viewContent').innerHTML = article.content;
+      showView('article');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openStaticPage(key) {
+      const page = staticPages[key];
+      if (!page) return;
+      document.getElementById('staticContent').innerHTML = page.html;
+      showView('static');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome(e) {
+      if (e) e.preventDefault();
+      showView('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showView(view) {
+      document.getElementById('homeView').classList.toggle('hidden', view !== 'home');
+      document.getElementById('articleView').classList.toggle('hidden', view !== 'article');
+      document.getElementById('staticView').classList.toggle('hidden', view !== 'static');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function copyText(btn) {
+      const p = btn.parentElement.querySelector('p');
+      if (!p) return;
+      const text = p.innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('تم نسخ النص بنجاح!');
+      }).catch(() => {
+        showToast('تعذّر النسخ التلقائي.');
+      });
+    }
+
+    function copyArticleTitle() {
+      const title = document.getElementById('viewTitle').textContent;
+      navigator.clipboard.writeText(title).then(() => {
+        showToast('تم نسخ عنوان المقال!');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    // Init
+    (function init() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeToggle').textContent = '☀️';
+      }
+      renderArticles();
+    })();
+  </script>
+</body>
+</html>
